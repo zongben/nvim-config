@@ -81,7 +81,7 @@ return {
         mode = { "n" },
       },
       {
-        "<leader>fc",
+        "<leader>gs",
         function()
           snacks.picker.git_status()
         end,
