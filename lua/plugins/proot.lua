@@ -18,9 +18,6 @@ return {
       events = {
         entered = function()
           vim.cmd("bufdo bd")
-          for _, client in pairs(vim.lsp.get_clients()) do
-            client:stop()
-          end
         end,
       },
     })
