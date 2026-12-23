@@ -2,6 +2,8 @@ local map = require("utils").map
 
 -- General
 map({ "n" }, "s", "<nop>", {})
+map({ "n" }, "<M-j>", "<cmd>put _<cr>", {})
+map({ "n" }, "<M-k>", "<cmd>put! _<cr>", {})
 
 -- Clear search with <esc>
 map({ "i", "n" }, "<esc>", "<cmd>noh<cr><esc>", {})

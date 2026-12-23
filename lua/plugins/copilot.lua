@@ -1,19 +1,9 @@
 return {
-  "zbirenbaum/copilot.lua",
-  cmd = "Copilot",
-  event = "InsertEnter",
+  "github/copilot.vim",
   config = function()
-    require("copilot").setup({
-      panel = {
-        enable = false,
-      },
-      suggestion = {
-        auto_trigger = true,
-        keymap = {
-          accept = "<C-j>",
-          accept_word = "<C-l>",
-        },
-      },
-    })
+    vim.g.copilot_no_tab_map = true
+    local map = require("utils").map
+    map("i", "<C-j>", 'copilot#Accept("//<CR>")', { silent = true, expr = true, replace_keycodes = false })
+    map("i", "<C-l>", "<Plug>(copilot-accept-word)", {})
   end,
 }
